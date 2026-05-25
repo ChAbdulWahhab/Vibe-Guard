@@ -1,0 +1,63 @@
+{
+  "name": "vibe-guard",
+  "displayName": "Vibe Guard",
+  "description": "Local real-time security auditor for Frontend & Backend JavaScript/TypeScript code.",
+  "version": "0.1.0",
+  "publisher": "vibeguard",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Linters",
+    "Security"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vibeguard-activitybar",
+          "title": "Vibe Guard",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "vibeguard-activitybar": [
+        {
+          "type": "webview",
+          "id": "vibeguard.sidebar",
+          "name": "Vibe Guard Auditor"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vibeguard.scanWorkspace",
+        "title": "Vibe Guard: Scan Workspace",
+        "icon": "$(search)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "vibeguard.scanWorkspace",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^16.11.7",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^4.9.5"
+  }
+}
